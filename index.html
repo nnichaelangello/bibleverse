@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayat Harian - GBT Pelangi Kasih</title>
+  <meta name="description" content="Firman Tuhan yang hidup untuk menguatkan langkahmu setiap hari bersama GBT Pelangi Kasih." />
+
+  <!-- Font Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset dasar & font global */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(to bottom right, #faf5ff, #fff5f8, #fffbeb);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 3rem 1.5rem 2rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Background glow rohani */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -10;
+    }
+    .glow-1 {
+      position: absolute;
+      top: 5rem;
+      left: 5%;
+      width: 400px;
+      height: 400px;
+      background: rgba(109, 40, 217, 0.1);
+      border-radius: 50%;
+      filter: blur(100px);
+      animation: pulse 8s infinite alternate;
+    }
+    .glow-2 {
+      position: absolute;
+      bottom: 5rem;
+      right: 5%;
+      width: 350px;
+      height: 350px;
+      background: rgba(245, 158, 11, 0.1);
+      border-radius: 50%;
+      filter: blur(100px);
+      animation: pulse 10s infinite alternate-reverse;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.4; transform: scale(0.9); }
+      100% { opacity: 0.7; transform: scale(1.1); }
+    }
+
+    /* Animasi umum */
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes glowPulse {
+      0% { box-shadow: 0 0 20px rgba(109, 40, 217, 0.2); }
+      100% { box-shadow: 0 0 40px rgba(109, 40, 217, 0.4); }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    .animate-bounce-soft {
+      animation: bounceSoft 2s infinite ease-in-out;
+    }
+
+    .verse-card {
+      animation: fadeIn 1.5s ease-out, glowPulse 4s infinite alternate;
+    }
+
+    /* Warna kustom */
+    :root {
+      --primary: #6D28D9;
+      --accent: #F59E0B;
+      --muted: #64748B;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      max-width: 720px;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      line-height: 1.2;
+    }
+
+    header p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* Landing page */
+    #landing {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    #nameInput {
+      width: 100%;
+      padding: 1.25rem 2rem;
+      margin-bottom: 2.5rem;
+      font-size: 1.125rem;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(109, 40, 217, 0.2);
+      border-radius: 9999px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    #nameInput:focus {
+      border-color: var(--primary);
+      box-shadow: 0 10px 30px rgba(109, 40, 217, 0.2);
+    }
+
+    #startButton {
+      width: 100%;
+      padding: 1.25rem;
+      background: var(--primary);
+      color: white;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 9999px;
+      cursor: pointer;
+      box-shadow: 0 15px 35px rgba(109, 40, 217, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    #startButton:hover {
+      background: #5b21b6;
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 20px 40px rgba(109, 40, 217, 0.4);
+    }
+
+    /* Result page */
+    #result {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    #result.show {
+      display: flex;
+    }
+
+    #greetingText {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 3rem;
+      text-align: center;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1rem;
+    }
+
+    .verse-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 800px;
+      overflow: hidden;
+    }
+
+    #verseContainer {
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    #verseText {
+      font-size: 1.25rem;
+      line-height: 2;
+      color: #1e293b;
+      font-weight: 500;
+      font-style: italic;
+      margin-bottom: 2rem;
+      max-height: 50vh;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 0 1rem;
+    }
+
+    #verseText::-webkit-scrollbar {
+      display: none;
+    }
+
+    #verseReference {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Hint tap */
+    #tapHint {
+      position: absolute;
+      bottom: 8rem;
+    }
+
+    #tapHint p {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 1.25rem 2.5rem;
+      border-radius: 9999px;
+      font-size: 1.125rem;
+      color: var(--primary);
+      font-weight: 500;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Tombol Share */
+    #shareButton {
+      position: fixed;
+      bottom: 2rem;
+      right: 50%;
+      transform: translateX(50%);
+      background: var(--accent);
+      color: white;
+      font-size: 1.125rem;
+      font-weight: 700;
+      padding: 1.25rem 3rem;
+      border: none;
+      border-radius: 9999px;
+      cursor: pointer;
+      box-shadow: 0 15px 35px rgba(245, 158, 11, 0.3);
+      transition: all 0.4s ease;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    #shareButton.visible {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateX(50%) scale(1);
+    }
+
+    #shareButton:hover {
+      background: #f97316;
+      transform: translateX(50%) translateY(-5px) scale(1.05);
+    }
+
+    /* RESPONSIVE MEDIA QUERIES */
+    @media screen and (min-width: 390px) and (max-width: 399px) {
+      header {
+        max-width: 1000px;
+        margin-bottom: 1rem;
+        margin-top: 1rem;
+      }
+      @keyframes bounceSoft {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(1rem); }
+      }
+      #verseText {
+        font-size: 0.5rem;
+        margin-bottom: 0rem;
+        line-height: 1;
+      }
+      #result {
+        margin-top: -3rem;
+      }
+      .verse-card {
+        max-width: 1000px;
+      }
+      #verseReference {
+        font-size: 1rem;
+      }
+      #verseContainer {
+        max-width: 350px;
+        min-width: 350px;
+        max-height: 250px;
+        min-height: 250px;
+        padding: 0;
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+      header p {
+        font-size: 0.5rem;
+      }
+      #landing input {
+        font-size: 0.5rem;
+        padding: 1rem;
+      }
+      #landing button {
+        max-width: 10rem;
+        font-size: 0.5rem;
+        padding: 1rem;
+      }
+      #greetingText {
+        font-size: 0.5rem;
+        margin-bottom: 0rem;
+      }
+      #tapHint p {
+        font-size: 0.5rem;
+        padding: 1rem 1rem;
+        margin: 1rem 1rem 1rem 1rem;
+      }
+      #shareButton {
+        font-size: 0.5rem;
+      }
+    }
+    @media screen and (min-width: 300px) and (max-width: 390px) {
+      header {
+        max-width: 1000px;
+        margin-bottom: 1rem;
+        margin-top: 1rem;
+      }
+      @keyframes bounceSoft {
+        0%, 100% { transform: translateY(7.5rem); }
+        50% { transform: translateY(8rem); }
+      }
+      #verseText {
+        font-size: 0.5rem;
+        margin-bottom: 0rem;
+        line-height: 1;
+      }
+      #result {
+        margin-top: 4rem;
+      }
+      .verse-card {
+        max-width: 1000px;
+      }
+      #verseReference {
+        font-size: 1rem;
+      }
+      #verseContainer {
+        max-width: 350px;
+        min-width: 350px;
+        max-height: 250px;
+        min-height: 250px;
+        padding: 0;
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+      header p {
+        font-size: 0.5rem;
+      }
+      #landing input {
+        font-size: 0.5rem;
+        padding: 1rem;
+      }
+      #landing button {
+        max-width: 10rem;
+        font-size: 0.5rem;
+        padding: 1rem;
+      }
+      #greetingText {
+        font-size: 0.5rem;
+        margin-bottom: 0rem;
+      }
+      #tapHint p {
+        font-size: 0.5rem;
+        padding: 1rem 1rem;
+        margin: 1rem 1rem 1rem 1rem;
+      }
+      #shareButton {
+        font-size: 0.5rem;
+      }
+    }
+    @media screen and (min-width: 400px) and (max-width: 600px) {
+      header {
+        max-width: 1000px;
+        margin-bottom: 0rem;
+        margin-top: 0rem;
+      }
+      @keyframes bounceSoft {
+        0%, 100% { transform: translateY(15rem); }
+        50% { transform: translateY(16rem); }
+      }
+      #verseText {
+        font-size: 0.5rem;
+        margin-bottom: 0rem;
+      }
+      #result {
+        margin-top: 0rem;
+        position: relative;
+        padding: 0;
+      }
+      .verse-card {
+        max-width: 1000px;
+      }
+      #verseReference {
+        font-size: 1rem;
+      }
+      #verseContainer {
+        max-width: 400px;
+        min-width: 400px;
+        max-height: 300px;
+        min-height: 300px;
+        padding: 0;
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+      header p {
+        font-size: 0.5rem;
+      }
+      #landing input {
+        font-size: 0.5rem;
+        padding: 1rem;
+      }
+      #landing button {
+        max-width: 10rem;
+        font-size: 0.5rem;
+        padding: 1rem;
+      }
+      #greetingText {
+        font-size: 0.5rem;
+        margin-bottom: 0rem;
+      }
+      #tapHint p {
+        font-size: 0.5rem;
+        padding: 1rem 1rem;
+        margin: 1rem 1rem 1rem 1rem;
+      }
+      #shareButton {
+        font-size: 0.5rem;
+      }
+    }
+
+    @media screen and (min-width: 640px) {
+      header {
+        max-width: 1000px;
+      }
+      .verse-card {
+        max-width: 1000px;
+      }
+      #verseText {
+        font-size: 1rem;
+        line-height: 2rem;
+      }
+      #verseReference {
+        font-size: 1rem;
+      }
+      #verseContainer {
+        max-width: 700px;
+        min-width: 700px;
+        max-height: 400px;
+        min-height: 400px;
+        padding: 0;
+      }
+      header h1 {
+        font-size: 2.5rem;
+      }
+      header p {
+        font-size: 1rem;
+      }
+      #landing input {
+        font-size: 1rem;
+      }
+      #landing button {
+        max-width: 15rem;
+        font-size: 1rem;
+      }
+      #greetingText {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      #tapHint p {
+        font-size: 1rem;
+      }
+      #shareButton {
+        font-size: 1rem;
+      }
+      #result {
+        margin-top: 0rem;
+      }
+    }
+
+    @media screen and (min-width: 768px) {
+      header {
+        max-width: 1000px;
+      }
+      .verse-card {
+        max-width: 1000px;
+      }
+      #verseText {
+        font-size: 1rem;
+        line-height: 2rem;
+      }
+      #verseReference {
+        font-size: 1rem;
+      }
+      #verseContainer {
+        max-width: 900px;
+        min-width: 900px;
+      }
+      header h1 {
+        font-size: 2.5rem;
+      }
+      header p {
+        font-size: 1rem;
+      }
+      #landing input {
+        font-size: 1rem;
+      }
+      #landing button {
+        max-width: 15rem;
+        font-size: 1rem;
+      }
+      #greetingText {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+      #tapHint p {
+        font-size: 1rem;
+      }
+      #shareButton {
+        font-size: 1rem;
+      }
+    }
+
+    @media screen and (min-width: 1024px) and (max-width: 1280px) {
+      header {
+        max-width: 1000px;
+      }
+      @keyframes bounceSoft {
+        0%, 100% { transform: translateY(5rem); }
+        50% { transform: translateY(4.5rem); }
+      }
+      #result {
+        margin-top: 6rem;
+      }
+      .verse-card {
+        max-width: 1000px;
+      }
+      #verseText {
+        font-size: 0.5rem;
+        line-height: 2rem;
+      }
+      #verseReference {
+        font-size: 0.5rem;
+      }
+      #verseContainer {
+        min-width: 900px;
+        max-width: 900px;  
+        min-height: 300px;
+        max-height: 300px;  
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+      header p {
+        font-size: 0.5rem;
+      }
+      #landing input {
+        font-size: 0.5rem;
+      }
+      #landing button {
+        max-width: 15rem;
+        font-size: 0.5rem;
+      }
+      #greetingText {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+      }
+    }
+
+    @media screen and (min-width: 1280px) {
+      header {
+        max-width: 1000px;
+      }
+      .verse-card {
+        max-width: 1000px;
+      }
+      #verseText {
+        font-size: 1rem;
+        line-height: 2rem;
+      }
+      #verseReference {
+        font-size: 1rem;
+      }
+      #verseContainer {
+        min-width: 1000px;
+      }
+      header h1 {
+        font-size: 2.5rem;
+      }
+      header p {
+        font-size: 1rem;
+      }
+      #landing input {
+        font-size: 1rem;
+      }
+      #landing button {
+        max-width: 15rem;
+        font-size: 1rem;
+      }
+      #greetingText {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+    }
+
+    @media screen and (min-width: 1440px) {
+      header {
+        max-width: 1000px;
+      }
+      .verse-card {
+        max-width: 1000px;
+      }
+      #verseText {
+        font-size: 1rem;
+        line-height: 2rem;
+      }
+      #verseReference {
+        font-size: 1rem;
+      }
+      #verseContainer {
+        min-width: 1000px;
+      }
+      header h1 {
+        font-size: 2.5rem;
+      }
+      header p {
+        font-size: 1rem;
+      }
+      #landing input {
+        font-size: 1rem;
+      }
+      #landing button {
+        max-width: 15rem;
+        font-size: 1rem;
+      }
+      #greetingText {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Background Glow Rohani -->
+  <div class="bg-glow">
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+  </div>
+
+  <!-- HEADER TETAP -->
+  <header class="animate-fade-in">
+    <h1>GBT Pelangi Kasih</h1>
+    <p>
+      Setiap pagi, kasih-Nya baru.<br>
+      Firman-Nya hidup — menuntun, menguatkan, dan memeluk hatimu<br>
+      dengan damai serta harapan abadi.
+    </p>
+  </header>
+
+  <!-- LANDING PAGE -->
+  <div id="landing" class="animate-fade-in">
+    <input
+      type="text"
+      id="nameInput"
+      placeholder="Masukkan namamu di sini..."
+    />
+    <button id="startButton">
+      Ambil Ayat
+    </button>
+  </div>
+
+  <!-- RESULT PAGE -->
+  <div id="result">
+    <div class="verse-wrapper">
+      <h2 id="greetingText"></h2>
+
+      <div class="verse-card">
+        <div id="verseContainer">
+          <p id="verseText"></p>
+          <p id="verseReference"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hint Tap -->
+    <div id="tapHint" class="animate-bounce-soft">
+      <p>Tap layar untuk berhenti & mendapatkan ayatmu</p>
+    </div>
+
+    <!-- Tombol Share -->
+    <button id="shareButton">
+      Share
+    </button>
+  </div>
+
+  <!-- DATA AYAT & LOGIC -->
+  <script>
+    const verses = [
+      { ref: "Galatia 2:20", text: "namun aku hidup, tetapi bukan lagi aku sendiri yang hidup, melainkan Kristus yang hidup di dalam aku. Dan hidupku yang kuhidupi sekarang di dalam daging, adalah hidup oleh iman dalam Anak Allah yang telah mengasihi aku dan menyerahkan diri-Nya untuk aku." },
+      { ref: "Galatia 2:16", text: "kamu tahu, bahwa tidak seorang pun yang dibenarkan oleh karena melakukan hukum Taurat, tetapi hanya oleh karena iman dalam Kristus Yesus. Sebab itu kami pun telah percaya kepada Kristus Yesus, supaya kami dibenarkan oleh karena iman dalam Kristus dan bukan oleh karena melakukan hukum Taurat. Sebab oleh karena melakukan hukum Taurat tidak seorang pun yang dibenarkan." },
+      { ref: "Galatia 2:19", text: "Sebab aku telah mati oleh hukum Taurat untuk hukum Taurat, supaya aku hidup untuk Allah. Aku telah disalibkan dengan Kristus;" },
+      { ref: "Galatia 3:11", text: "Dan bahwa tidak ada orang yang dibenarkan di hadapan Allah karena hukum Taurat, adalah jelas, karena: Orang yang benar akan hidup oleh iman." },
+      { ref: "Galatia 3:13", text: "Kristus telah menebus kita dari kutuk hukum Taurat dengan jalan menjadi kutuk karena kita, sebab ada tertulis: Terkutuklah orang yang digantung pada kayu salib!" },
+      { ref: "Galatia 3:27-28", text: "Karena kamu semua, yang dibaptis dalam Kristus, telah mengenakan Kristus. Dalam hal ini tidak ada orang Yahudi atau orang Yunani, tidak ada hamba atau orang merdeka, tidak ada laki-laki atau perempuan, karena kamu semua adalah satu di dalam Kristus Yesus." },
+      { ref: "Galatia 3:29", text: "Dan jikalau kamu adalah milik Kristus, maka kamu juga adalah keturunan Abraham, dan ahli waris menurut janji Allah." },
+      { ref: "Galatia 5:1", text: "Supaya kita sungguh-sungguh merdeka, Kristus telah memerdekakan kita. Karena itu berdirilah teguh dan jangan mau lagi dikenakan kuk perhambaan." },
+      { ref: "Galatia 5:13", text: "Saudara-saudara, kamu telah dipanggil untuk merdeka. Tetapi janganlah kamu mempergunakan kemerdekaan itu sebagai kesempatan untuk kehidupan dalam dosa, melainkan layanilah seorang akan yang lain oleh kasih." },
+      { ref: "Galatia 5:25", text: "Jikalau kita hidup oleh Roh, baiklah hidup kita juga dipimpin oleh Roh." },
+      { ref: "Galatia 5:15-16", text: "Tetapi jikalau kamu saling menggigit dan saling menelan, awaslah, supaya jangan kamu saling membinasakan. Maksudku ialah: hiduplah oleh Roh, maka kamu tidak akan menuruti keinginan daging." },
+      { ref: "Filipi 1:6", text: "Akan hal ini aku yakin sepenuhnya, yaitu Ia, yang memulai pekerjaan yang baik di antara kamu, akan meneruskannya sampai pada akhirnya pada hari Kristus Yesus." },
+      { ref: "Filipi 1:9-11", text: "Dan inilah doaku: supaya kasihmu makin melimpah dalam pengetahuan dan segala pengertian, sehingga kamu dapat memilih apa yang baik, supaya kamu suci dan tak bercacat sampai pada hari Kristus, penuh dengan buah kebenaran yang dikerjakan oleh Yesus Kristus untuk memuliakan dan memuji Allah." },
+      { ref: "Filipi 2:5-7", text: "Hendaklah kamu dalam hidupmu bersama, menaruh pikiran dan perasaan yang terdapat juga dalam Kristus Yesus, yang walaupun dalam rupa Allah, tidak menganggap kesetaraan dengan Allah itu sebagai milik yang harus dipertahankan, melainkan telah mengosongkan diri-Nya sendiri, dan mengambil rupa seorang hamba, dan menjadi sama dengan manusia." },
+      { ref: "Filipi 2:14-15", text: "Lakukanlah segala sesuatu dengan tidak bersungut-sungut dan berbantah-bantahan, supaya kamu tiada bercela dan tiada bernoda, sebagai anak-anak Allah yang tidak bercacat di tengah-tengah angkatan yang bengkok hatinya dan sesat; kepada mereka kamu bercahaya seperti bintang-bintang di dunia." },
+      { ref: "Filipi 3:7-8", text: "Tetapi apa yang dahulu merupakan keuntungan bagiku, sekarang kuanggap rugi karena Kristus. Bahkan aku menganggap segala sesuatu rugi kalau dibandingkan dengan pengenalan akan Kristus Yesus, Tuhanku, yang luar biasa itu; karena Dia aku telah melepaskan semuanya dan menganggapnya sampah, supaya aku memperoleh Kristus." },
+      { ref: "Filipi 3:9", text: "dan berada dalam Dia bukan dengan kebenaranku sendiri karena hukum Taurat, melainkan dengan kebenaran karena kepercayaan kepada Kristus, yaitu kebenaran yang Allah anugerahkan berdasarkan kepercayaan." },
+      { ref: "Filipi 4:6-7", text: "Janganlah hendaknya kamu kuatir tentang apapun juga, tetapi nyatakanlah dalam segala hal keinginanmu kepada Allah dalam doa dan permohonan dengan ucapan syukur. Damai sejahtera Allah, yang melampaui segala akal, akan memelihara hati dan pikiranmu dalam Kristus Yesus." },
+      { ref: "Kolose 1:23", text: "sebab itu kamu harus bertekun dalam iman, tetap teguh dan tidak bergeser dari pengharapan Injil, yang telah kamu dengar dan yang telah diberitakan di seluruh alam di bawah langit, dan yang aku, Paulus, telah menjadi pelayannya." },
+      { ref: "Kolose 2:6-7", text: "Kamu telah menerima Kristus Yesus, Tuhan kita. Karena itu hendaklah hidupmu tetap berakar di dalam Dia dan dibangun di atas Dia, dan hendaklah kamu bertambah teguh dalam iman yang telah diajarkan kepadamu, dan hendaklah kamu melimpah dengan ucapan syukur." },
+      { ref: "Kolose 3:12-13", text: "Karena itu, sebagai orang-orang pilihan Allah yang dikuduskan dan dikasihi-Nya, kenakanlah belas kasihan, kemurahan, kerendahan hati, kelemahlembutan dan kesabaran. Sabarlah kamu seorang terhadap yang lain, dan ampunilah seorang akan yang lain apabila yang seorang menaruh dendam terhadap yang lain, sama seperti Tuhan telah mengampuni kamu, kamu perbuat jugalah demikian." },
+      { ref: "Kolose 3:15-16", text: "Hendaklah damai sejahtera Kristus memerintah dalam hatimu, karena untuk itulah kamu telah dipanggil menjadi satu tubuh. Dan bersyukurlah. Hendaklah perkataan Kristus diam dengan segala kekayaannya di antara kamu, sehingga kamu dengan segala hikmat mengajar dan menegur seorang akan yang lain dan sambil menyanyikan mazmur, dan puji-pujian dan nyanyian rohani, kamu mengucap syukur kepada Allah di dalam hatimu." },
+      { ref: "Roma 5:5", text: "Dan pengharapan tidak mengecewakan, karena kasih Allah telah dicurahkan di dalam hati kita oleh Roh Kudus yang telah dikaruniakan kepada kita." },
+      { ref: "Roma 6:11-12", text: "Demikianlah hendaknya kamu memandang dirimu: mati terhadap dosa, tetapi hidup bagi Allah dalam Kristus Yesus. Sebab itu janganlah biarkan dosa berkuasa di dalam tubuhmu yang fana, supaya kamu jangan lagi taat kepada nafsunya." },
+      { ref: "Roma 6:18", text: "Kamu telah dimerdekakan dari dosa dan menjadi hamba kebenaran." },
+      { ref: "Roma 8:28", text: "Kita tahu sekarang, bahwa Allah turut bekerja dalam segala sesuatu untuk mendatangkan kebaikan bagi mereka yang mengasihi Dia, yaitu bagi mereka yang terpanggil sesuai dengan rencana Allah." },
+      { ref: "Roma 8:31-32", text: "Jika Allah di pihak kita, siapakah yang akan melawan kita? Ia yang tidak menyayangkan Anak-Nya sendiri, melainkan yang menyerahkan-Nya bagi kita semua, bagaimanakah Ia tidak karuniakan segala sesuatu kepada kita bersama-sama dengan Dia?" },
+      { ref: "Roma 8:35-37", text: "Siapakah yang memisahkan kita dari kasih Kristus? Penindasan atau kesesakan atau penganiayaan atau kelaparan atau ketelanjangan atau bahaya atau pedang? Seperti ada tertulis: Oleh karena Engkau kami ada dalam bahaya maut sepanjang hari, kami telah dianggap sebagai domba-domba sembelihan. Tetapi dalam semuanya itu kita lebih dari pada orang-orang yang menang, oleh Dia yang telah mengasihi kita." },
+      { ref: "Roma 13:14", text: "Tetapi kenakanlah Tuhan Yesus Kristus sebagai perlengkapan senjata terang dan janganlah merawat tubuhmu untuk memuaskan keinginannya." },
+      { ref: "Roma 15:1-2", text: "Kita yang kuat wajib menanggung kelemahan orang yang tidak kuat dan jangan kita mencari kesenangan kita sendiri. Hendaklah tiap-tiap orang di antara kita berkenan kepada sesamanya, yaitu untuk kebaikannya dengan maksud membangun." },
+    ];
+
+    const el = {
+      landing: document.getElementById('landing'),
+      result: document.getElementById('result'),
+      nameInput: document.getElementById('nameInput'),
+      greetingText: document.getElementById('greetingText'),
+      verseText: document.getElementById('verseText'),
+      verseReference: document.getElementById('verseReference'),
+      startButton: document.getElementById('startButton'),
+      shareButton: document.getElementById('shareButton'),
+      tapHint: document.getElementById('tapHint'),
+    };
+
+    let spinningInterval = null;
+    let isSpinning = false;
+
+    function getRandomVerse() {
+      return verses[Math.floor(Math.random() * verses.length)];
+    }
+
+    function startSpinning() {
+      const name = el.nameInput.value.trim() || "Sahabat";
+
+      if (!name) {
+        alert("Silakan masukkan namamu terlebih dahulu 🙏");
+        return;
+      }
+
+      el.greetingText.textContent = `${name}, inilah firman Tuhan untukmu:`;
+
+      el.landing.style.display = 'none';
+      el.result.classList.add('show');
+
+      el.tapHint.style.display = 'block';
+      el.shareButton.classList.remove('visible');
+
+      isSpinning = true;
+      spinningInterval = setInterval(() => {
+        const verse = getRandomVerse();
+        el.verseText.textContent = `“${verse.text}”`;
+        el.verseReference.textContent = verse.ref;
+      }, 80);
+    }
+
+    function stopSpinning() {
+      if (!isSpinning) return;
+
+      clearInterval(spinningInterval);
+      isSpinning = false;
+
+      el.tapHint.style.display = 'none';
+
+      el.shareButton.classList.add('visible');
+
+      const finalVerse = getRandomVerse();
+      el.verseText.textContent = `“${finalVerse.text}”`;
+      el.verseReference.textContent = finalVerse.ref;
+    }
+
+    el.startButton.addEventListener('click', (e) => {
+      e.stopPropagation();
+      startSpinning();
+    });
+
+    el.result.addEventListener('click', stopSpinning);
+    el.result.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      stopSpinning();
+    });
+
+    el.shareButton.addEventListener('click', async (e) => {
+      e.stopPropagation();
+
+      const name = el.nameInput.value.trim() || "Sahabat";
+      const text = el.verseText.textContent;
+      const ref = el.verseReference.textContent;
+
+      const message = `${name},\n\nIni firman Tuhan untukmu hari ini:\n\n${text}\n\n— ${ref}\n\n✨ Dari GBT Pelangi Kasih ✨\n\n${window.location.href}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Ayat Harian - GBT Pelangi Kasih",
+            text: message,
+          });
+        } catch (err) {}
+      } else {
+        await navigator.clipboard.writeText(message);
+        alert("Ayat telah disalin ke clipboard. Bagikan kepada yang terkasih ya 💜");
+      }
+    });
+  </script>
+</body>
+</html>
