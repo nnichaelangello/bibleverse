@@ -3,738 +3,325 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ayat Harian - GBT Pelangi Kasih</title>
-  <meta name="description" content="Firman Tuhan yang hidup untuk menguatkan langkahmu setiap hari bersama GBT Pelangi Kasih." />
+  <title>Ambil Ayat - GBT Pelangi Kasih</title>
+  <meta name="description" content="Firman Tuhan yang hidup untuk menguatkan langkahmu bersama GBT Pelangi Kasih." />
 
-  <!-- Font Poppins -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
 
   <style>
-    /* Reset dasar & font global */
     * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      min-height: 100vh;
-      background: linear-gradient(to bottom right, #faf5ff, #fff5f8, #fffbeb);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 3rem 1.5rem 2rem;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Background glow rohani */
-    .bg-glow {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -10;
-    }
-    .glow-1 {
-      position: absolute;
-      top: 5rem;
-      left: 5%;
-      width: 400px;
-      height: 400px;
-      background: rgba(109, 40, 217, 0.1);
-      border-radius: 50%;
-      filter: blur(100px);
-      animation: pulse 8s infinite alternate;
-    }
-    .glow-2 {
-      position: absolute;
-      bottom: 5rem;
-      right: 5%;
-      width: 350px;
-      height: 350px;
-      background: rgba(245, 158, 11, 0.1);
-      border-radius: 50%;
-      filter: blur(100px);
-      animation: pulse 10s infinite alternate-reverse;
-    }
-
-    @keyframes pulse {
-      0% { opacity: 0.4; transform: scale(0.9); }
-      100% { opacity: 0.7; transform: scale(1.1); }
-    }
-
-    /* Animasi umum */
-    @keyframes fadeIn {
-      0% { opacity: 0; transform: translateY(20px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes bounceSoft {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-
-    @keyframes glowPulse {
-      0% { box-shadow: 0 0 20px rgba(109, 40, 217, 0.2); }
-      100% { box-shadow: 0 0 40px rgba(109, 40, 217, 0.4); }
-    }
-
-    .animate-fade-in {
-      animation: fadeIn 1.5s ease-out;
-    }
-
-    .animate-bounce-soft {
-      animation: bounceSoft 2s infinite ease-in-out;
-    }
-
-    .verse-card {
-      animation: fadeIn 1.5s ease-out, glowPulse 4s infinite alternate;
-    }
-
-    /* Warna kustom */
-    :root {
-      --primary: #6D28D9;
-      --accent: #F59E0B;
-      --muted: #64748B;
-    }
-
-    /* Header */
-    header {
-      width: 100%;
-      max-width: 720px;
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 1.25rem;
-      line-height: 1.2;
-    }
-
-    header p {
-      font-size: 1rem;
-      color: var(--muted);
-      line-height: 1.7;
-      font-weight: 300;
-    }
-
-    /* Landing page */
-    #landing {
-      width: 100%;
-      max-width: 420px;
-      text-align: center;
-    }
-
-    #nameInput {
-      width: 100%;
-      padding: 1.25rem 2rem;
-      margin-bottom: 2.5rem;
-      font-size: 1.125rem;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      border: 2px solid rgba(109, 40, 217, 0.2);
-      border-radius: 9999px;
-      outline: none;
-      transition: all 0.3s ease;
-    }
-
-    #nameInput:focus {
-      border-color: var(--primary);
-      box-shadow: 0 10px 30px rgba(109, 40, 217, 0.2);
-    }
-
-    #startButton {
-      width: 100%;
-      padding: 1.25rem;
-      background: var(--primary);
-      color: white;
-      font-size: 1.25rem;
-      font-weight: 700;
-      border: none;
-      border-radius: 9999px;
-      cursor: pointer;
-      box-shadow: 0 15px 35px rgba(109, 40, 217, 0.3);
-      transition: all 0.3s ease;
-    }
-
-    #startButton:hover {
-      background: #5b21b6;
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 20px 40px rgba(109, 40, 217, 0.4);
-    }
-
-    /* Result page */
-    #result {
-      position: fixed;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-
-    #result.show {
-      display: flex;
-    }
-
-    #greetingText {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 3rem;
-      text-align: center;
-      min-height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 1rem;
-    }
-
-    .verse-card {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      border-radius: 2rem;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
-      width: 100%;
-      max-width: 800px;
+    
+    html, body {
+      height: 100%;
       overflow: hidden;
     }
 
-    #verseContainer {
-      min-height: 400px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 3rem 2rem;
+    /* Animated gradient background */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .animated-bg {
+      background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
     }
 
-    #verseText {
-      font-size: 1.25rem;
-      line-height: 2;
-      color: #1e293b;
-      font-weight: 500;
-      font-style: italic;
-      margin-bottom: 2rem;
-      max-height: 50vh;
-      overflow-y: auto;
-      scrollbar-width: none;
-      padding: 0 1rem;
+    /* Glassmorphism */
+    .glass {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    #verseText::-webkit-scrollbar {
-      display: none;
+    .glass-white {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
-    #verseReference {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--accent);
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .float {
+      animation: float 6s ease-in-out infinite;
     }
 
-    /* Hint tap */
-    #tapHint {
+    /* Pulse glow */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.3); }
+      50% { box-shadow: 0 0 50px rgba(139, 92, 246, 0.6); }
+    }
+    
+    .pulse-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    /* Fade in animation */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .fade-in {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    /* Shimmer effect */
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+    
+    .shimmer {
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      background-size: 1000px 100%;
+      animation: shimmer 3s infinite;
+    }
+
+    /* Scrollbar */
+    .verse-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    .verse-scroll::-webkit-scrollbar-track {
+      background: rgba(139, 92, 246, 0.1);
+      border-radius: 4px;
+    }
+    
+    .verse-scroll::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.4);
+      border-radius: 4px;
+    }
+    
+    .verse-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.6);
+    }
+
+    /* Fixed verse container heights */
+    .verse-container {
+      height: 420px;
+    }
+    
+    @media (min-width: 640px) {
+      .verse-container { height: 480px; }
+    }
+    
+    @media (min-width: 768px) {
+      .verse-container { height: 520px; }
+    }
+    
+    @media (min-width: 1024px) {
+      .verse-container { height: 560px; }
+    }
+
+    /* Particle decoration */
+    .particle {
       position: absolute;
-      bottom: 8rem;
-    }
-
-    #tapHint p {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      padding: 1.25rem 2.5rem;
-      border-radius: 9999px;
-      font-size: 1.125rem;
-      color: var(--primary);
-      font-weight: 500;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    }
-
-    /* Tombol Share */
-    #shareButton {
-      position: fixed;
-      bottom: 2rem;
-      right: 50%;
-      transform: translateX(50%);
-      background: var(--accent);
-      color: white;
-      font-size: 1.125rem;
-      font-weight: 700;
-      padding: 1.25rem 3rem;
-      border: none;
-      border-radius: 9999px;
-      cursor: pointer;
-      box-shadow: 0 15px 35px rgba(245, 158, 11, 0.3);
-      transition: all 0.4s ease;
-      opacity: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
       pointer-events: none;
-      z-index: 50;
     }
 
-    #shareButton.visible {
-      opacity: 1;
-      pointer-events: all;
-      transform: translateX(50%) scale(1);
+    @keyframes floatParticle {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      50% { transform: translate(var(--tx), var(--ty)) scale(1.2); opacity: 0.6; }
     }
 
-    #shareButton:hover {
-      background: #f97316;
-      transform: translateX(50%) translateY(-5px) scale(1.05);
+    /* Button press effect */
+    .btn-press:active {
+      transform: scale(0.95);
     }
 
-    /* RESPONSIVE MEDIA QUERIES */
-    @media screen and (min-width: 390px) and (max-width: 399px) {
-      header {
-        max-width: 1000px;
-        margin-bottom: 1rem;
-        margin-top: 1rem;
-      }
-      @keyframes bounceSoft {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(1rem); }
-      }
-      #verseText {
-        font-size: 0.5rem;
-        margin-bottom: 0rem;
-        line-height: 1;
-      }
-      #result {
-        margin-top: -3rem;
-      }
-      .verse-card {
-        max-width: 1000px;
-      }
-      #verseReference {
-        font-size: 1rem;
-      }
-      #verseContainer {
-        max-width: 350px;
-        min-width: 350px;
-        max-height: 250px;
-        min-height: 250px;
-        padding: 0;
-      }
-      header h1 {
-        font-size: 1.5rem;
-      }
-      header p {
-        font-size: 0.5rem;
-      }
-      #landing input {
-        font-size: 0.5rem;
-        padding: 1rem;
-      }
-      #landing button {
-        max-width: 10rem;
-        font-size: 0.5rem;
-        padding: 1rem;
-      }
-      #greetingText {
-        font-size: 0.5rem;
-        margin-bottom: 0rem;
-      }
-      #tapHint p {
-        font-size: 0.5rem;
-        padding: 1rem 1rem;
-        margin: 1rem 1rem 1rem 1rem;
-      }
-      #shareButton {
-        font-size: 0.5rem;
-      }
-    }
-    @media screen and (min-width: 300px) and (max-width: 390px) {
-      header {
-        max-width: 1000px;
-        margin-bottom: 1rem;
-        margin-top: 1rem;
-      }
-      @keyframes bounceSoft {
-        0%, 100% { transform: translateY(7.5rem); }
-        50% { transform: translateY(8rem); }
-      }
-      #verseText {
-        font-size: 0.5rem;
-        margin-bottom: 0rem;
-        line-height: 1;
-      }
-      #result {
-        margin-top: 4rem;
-      }
-      .verse-card {
-        max-width: 1000px;
-      }
-      #verseReference {
-        font-size: 1rem;
-      }
-      #verseContainer {
-        max-width: 350px;
-        min-width: 350px;
-        max-height: 250px;
-        min-height: 250px;
-        padding: 0;
-      }
-      header h1 {
-        font-size: 1.5rem;
-      }
-      header p {
-        font-size: 0.5rem;
-      }
-      #landing input {
-        font-size: 0.5rem;
-        padding: 1rem;
-      }
-      #landing button {
-        max-width: 10rem;
-        font-size: 0.5rem;
-        padding: 1rem;
-      }
-      #greetingText {
-        font-size: 0.5rem;
-        margin-bottom: 0rem;
-      }
-      #tapHint p {
-        font-size: 0.5rem;
-        padding: 1rem 1rem;
-        margin: 1rem 1rem 1rem 1rem;
-      }
-      #shareButton {
-        font-size: 0.5rem;
-      }
-    }
-    @media screen and (min-width: 400px) and (max-width: 600px) {
-      header {
-        max-width: 1000px;
-        margin-bottom: 0rem;
-        margin-top: 0rem;
-      }
-      @keyframes bounceSoft {
-        0%, 100% { transform: translateY(15rem); }
-        50% { transform: translateY(16rem); }
-      }
-      #verseText {
-        font-size: 0.5rem;
-        margin-bottom: 0rem;
-      }
-      #result {
-        margin-top: 0rem;
-        position: relative;
-        padding: 0;
-      }
-      .verse-card {
-        max-width: 1000px;
-      }
-      #verseReference {
-        font-size: 1rem;
-      }
-      #verseContainer {
-        max-width: 400px;
-        min-width: 400px;
-        max-height: 300px;
-        min-height: 300px;
-        padding: 0;
-      }
-      header h1 {
-        font-size: 1.5rem;
-      }
-      header p {
-        font-size: 0.5rem;
-      }
-      #landing input {
-        font-size: 0.5rem;
-        padding: 1rem;
-      }
-      #landing button {
-        max-width: 10rem;
-        font-size: 0.5rem;
-        padding: 1rem;
-      }
-      #greetingText {
-        font-size: 0.5rem;
-        margin-bottom: 0rem;
-      }
-      #tapHint p {
-        font-size: 0.5rem;
-        padding: 1rem 1rem;
-        margin: 1rem 1rem 1rem 1rem;
-      }
-      #shareButton {
-        font-size: 0.5rem;
-      }
-    }
-
-    @media screen and (min-width: 640px) {
-      header {
-        max-width: 1000px;
-      }
-      .verse-card {
-        max-width: 1000px;
-      }
-      #verseText {
-        font-size: 1rem;
-        line-height: 2rem;
-      }
-      #verseReference {
-        font-size: 1rem;
-      }
-      #verseContainer {
-        max-width: 700px;
-        min-width: 700px;
-        max-height: 400px;
-        min-height: 400px;
-        padding: 0;
-      }
-      header h1 {
-        font-size: 2.5rem;
-      }
-      header p {
-        font-size: 1rem;
-      }
-      #landing input {
-        font-size: 1rem;
-      }
-      #landing button {
-        max-width: 15rem;
-        font-size: 1rem;
-      }
-      #greetingText {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-      }
-      #tapHint p {
-        font-size: 1rem;
-      }
-      #shareButton {
-        font-size: 1rem;
-      }
-      #result {
-        margin-top: 0rem;
-      }
-    }
-
-    @media screen and (min-width: 768px) {
-      header {
-        max-width: 1000px;
-      }
-      .verse-card {
-        max-width: 1000px;
-      }
-      #verseText {
-        font-size: 1rem;
-        line-height: 2rem;
-      }
-      #verseReference {
-        font-size: 1rem;
-      }
-      #verseContainer {
-        max-width: 900px;
-        min-width: 900px;
-      }
-      header h1 {
-        font-size: 2.5rem;
-      }
-      header p {
-        font-size: 1rem;
-      }
-      #landing input {
-        font-size: 1rem;
-      }
-      #landing button {
-        max-width: 15rem;
-        font-size: 1rem;
-      }
-      #greetingText {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-      }
-      #tapHint p {
-        font-size: 1rem;
-      }
-      #shareButton {
-        font-size: 1rem;
-      }
-    }
-
-    @media screen and (min-width: 1024px) and (max-width: 1280px) {
-      header {
-        max-width: 1000px;
-      }
-      @keyframes bounceSoft {
-        0%, 100% { transform: translateY(5rem); }
-        50% { transform: translateY(4.5rem); }
-      }
-      #result {
-        margin-top: 6rem;
-      }
-      .verse-card {
-        max-width: 1000px;
-      }
-      #verseText {
-        font-size: 0.5rem;
-        line-height: 2rem;
-      }
-      #verseReference {
-        font-size: 0.5rem;
-      }
-      #verseContainer {
-        min-width: 900px;
-        max-width: 900px;  
-        min-height: 300px;
-        max-height: 300px;  
-      }
-      header h1 {
-        font-size: 1.5rem;
-      }
-      header p {
-        font-size: 0.5rem;
-      }
-      #landing input {
-        font-size: 0.5rem;
-      }
-      #landing button {
-        max-width: 15rem;
-        font-size: 0.5rem;
-      }
-      #greetingText {
-        font-size: 1rem;
-        margin-bottom: 1rem;
-      }
-    }
-
-    @media screen and (min-width: 1280px) {
-      header {
-        max-width: 1000px;
-      }
-      .verse-card {
-        max-width: 1000px;
-      }
-      #verseText {
-        font-size: 1rem;
-        line-height: 2rem;
-      }
-      #verseReference {
-        font-size: 1rem;
-      }
-      #verseContainer {
-        min-width: 1000px;
-      }
-      header h1 {
-        font-size: 2.5rem;
-      }
-      header p {
-        font-size: 1rem;
-      }
-      #landing input {
-        font-size: 1rem;
-      }
-      #landing button {
-        max-width: 15rem;
-        font-size: 1rem;
-      }
-      #greetingText {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-      }
-    }
-
-    @media screen and (min-width: 1440px) {
-      header {
-        max-width: 1000px;
-      }
-      .verse-card {
-        max-width: 1000px;
-      }
-      #verseText {
-        font-size: 1rem;
-        line-height: 2rem;
-      }
-      #verseReference {
-        font-size: 1rem;
-      }
-      #verseContainer {
-        min-width: 1000px;
-      }
-      header h1 {
-        font-size: 2.5rem;
-      }
-      header p {
-        font-size: 1rem;
-      }
-      #landing input {
-        font-size: 1rem;
-      }
-      #landing button {
-        max-width: 15rem;
-        font-size: 1rem;
-      }
-      #greetingText {
-        font-size: 1.5rem;
-        margin-bottom: 1rem;
-      }
+    /* Spiritual glow effect */
+    .spiritual-glow {
+      box-shadow: 0 0 60px rgba(139, 92, 246, 0.3),
+                  0 0 100px rgba(244, 114, 182, 0.2),
+                  inset 0 0 60px rgba(255, 255, 255, 0.1);
     }
   </style>
 </head>
 
-<body>
-  <!-- Background Glow Rohani -->
-  <div class="bg-glow">
-    <div class="glow-1"></div>
-    <div class="glow-2"></div>
+<body class="h-full animated-bg">
+  
+  <!-- Decorative particles -->
+  <div id="particles" class="fixed inset-0 overflow-hidden pointer-events-none"></div>
+
+  <!-- Landing Page -->
+  <div id="landing" class="h-full flex items-center justify-center p-4 fade-in">
+    <div class="w-full max-w-md">
+      <!-- Logo/Icon -->
+      <div class="text-center mb-8 float">
+        <div class="inline-block p-6 glass rounded-3xl mb-6">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="text-center mb-10">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 drop-shadow-lg">
+          GBT Pelangi Kasih
+        </h1>
+        <p class="text-sm sm:text-base md:text-lg text-white/90 leading-relaxed px-4 drop-shadow">
+          Temukan firman Tuhan yang akan menguatkan<br class="hidden sm:block"> dan memberkati hidupmu hari ini
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <input
+          type="text"
+          id="nameInput"
+          placeholder="Siapa namamu?"
+          class="w-full px-5 sm:px-6 py-4 sm:py-5 text-sm sm:text-base glass-white rounded-2xl focus:outline-none focus:ring-4 focus:ring-white/30 transition-all shadow-xl placeholder:text-gray-400"
+        />
+        
+        <button 
+          id="startButton"
+          class="w-full px-6 py-4 sm:py-5 glass-white text-purple-700 text-base sm:text-lg font-bold rounded-2xl transition-all duration-300 shadow-2xl hover:shadow-purple-500/50 hover:scale-[1.02] btn-press spiritual-glow"
+        >
+          <span class="flex items-center justify-center gap-3">
+            <!-- <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg> -->
+            Ambil Ayat Firman Tuhan
+          </span>
+        </button>
+      </div>
+    </div>
   </div>
 
-  <!-- HEADER TETAP -->
-  <header class="animate-fade-in">
-    <h1>GBT Pelangi Kasih</h1>
-    <p>
-      Setiap pagi, kasih-Nya baru.<br>
-      Firman-Nya hidup — menuntun, menguatkan, dan memeluk hatimu<br>
-      dengan damai serta harapan abadi.
-    </p>
-  </header>
+  <!-- Result Page -->
+  <div id="result" class="hidden h-full flex flex-col p-4 fade-in overflow-hidden">
+    <!-- Header -->
+    <div class="flex-shrink-0 text-center mb-6 sm:mb-8">
+      <div class="inline-block px-4 py-2 glass rounded-full mb-3">
+        <h1 class="text-base sm:text-lg md:text-xl font-bold text-white">
+          GBT Pelangi Kasih
+        </h1>
+      </div>
+      <p id="greetingText" class="text-sm sm:text-base text-white/90 drop-shadow font-bold"></p>
+    </div>
 
-  <!-- LANDING PAGE -->
-  <div id="landing" class="animate-fade-in">
-    <input
-      type="text"
-      id="nameInput"
-      placeholder="Masukkan namamu di sini..."
-    />
-    <button id="startButton">
-      Ambil Ayat
-    </button>
-  </div>
-
-  <!-- RESULT PAGE -->
-  <div id="result">
-    <div class="verse-wrapper">
-      <h2 id="greetingText"></h2>
-
-      <div class="verse-card">
-        <div id="verseContainer">
-          <p id="verseText"></p>
-          <p id="verseReference"></p>
+    <!-- Verse Card -->
+    <div class="flex-1 flex items-center justify-center overflow-hidden">
+      <div class="w-full max-w-4xl">
+        <div class="glass-white rounded-3xl shadow-2xl verse-container flex flex-col pulse-glow">
+          <div class="flex-1 overflow-y-auto verse-scroll p-6 sm:p-8 md:p-10 lg:p-12">
+            <div class="min-h-full flex flex-col items-center justify-center text-center">
+              <!-- Decorative quote -->
+              <svg class="w-10 h-10 sm:w-12 sm:h-12 text-purple-300 mb-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+              </svg>
+              
+              <p id="verseText" class="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-800 leading-relaxed font-normal mb-8"></p>
+              
+              <div class="inline-block px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full">
+                <p id="verseReference" class="text-sm sm:text-base md:text-lg font-bold text-white"></p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Hint Tap -->
-    <div id="tapHint" class="animate-bounce-soft">
-      <p>Tap layar untuk berhenti & mendapatkan ayatmu</p>
-    </div>
+    <!-- Bottom Actions -->
+    <div class="flex-shrink-0 mt-6 sm:mt-8">
+      <!-- Tap Hint -->
+      <div id="tapHint" class="text-center mb-6">
+        <div class="inline-block glass px-6 py-3 rounded-full animate-bounce">
+          <p class="text-xs sm:text-sm text-white font-medium">
+            Tap layar dimanapun untuk berhenti
+          </p>
+        </div>
+      </div>
 
-    <!-- Tombol Share -->
-    <button id="shareButton">
-      Share
-    </button>
+      <!-- Action Buttons -->
+      <div id="actionButtons" class="hidden flex flex-col sm:flex-row gap-3 justify-center max-w-lg mx-auto">
+        <button 
+          id="shareButton"
+          class="flex-1 px-6 sm:px-8 py-4 glass-white text-purple-700 text-sm sm:text-base font-bold rounded-2xl transition-all shadow-xl hover:shadow-2xl hover:scale-[1.02] btn-press"
+        >
+          <span class="flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+            </svg>
+            Share
+          </span>
+        </button>
+        
+        <!-- <button 
+          id="resetButton"
+          class="flex-1 px-6 sm:px-8 py-4 glass text-white text-sm sm:text-base font-bold rounded-2xl transition-all shadow-xl hover:shadow-2xl hover:scale-[1.02] btn-press"
+        >
+          <span class="flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            Ambil Lagi
+          </span>
+        </button> -->
+      </div>
+    </div>
   </div>
 
-  <!-- DATA AYAT & LOGIC -->
   <script>
+    // Create floating particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const particleCount = window.innerWidth < 768 ? 15 : 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        const size = Math.random() * 100 + 50;
+        const startX = Math.random() * window.innerWidth;
+        const startY = Math.random() * window.innerHeight;
+        const tx = (Math.random() - 0.5) * 200;
+        const ty = (Math.random() - 0.5) * 200;
+        const delay = Math.random() * 5;
+        const duration = Math.random() * 10 + 10;
+        
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = startX + 'px';
+        particle.style.top = startY + 'px';
+        particle.style.setProperty('--tx', tx + 'px');
+        particle.style.setProperty('--ty', ty + 'px');
+        particle.style.animation = `floatParticle ${duration}s ease-in-out ${delay}s infinite`;
+        
+        container.appendChild(particle);
+      }
+    }
+
+    createParticles();
+
     const verses = [
       { ref: "Galatia 2:20", text: "namun aku hidup, tetapi bukan lagi aku sendiri yang hidup, melainkan Kristus yang hidup di dalam aku. Dan hidupku yang kuhidupi sekarang di dalam daging, adalah hidup oleh iman dalam Anak Allah yang telah mengasihi aku dan menyerahkan diri-Nya untuk aku." },
       { ref: "Galatia 2:16", text: "kamu tahu, bahwa tidak seorang pun yang dibenarkan oleh karena melakukan hukum Taurat, tetapi hanya oleh karena iman dalam Kristus Yesus. Sebab itu kami pun telah percaya kepada Kristus Yesus, supaya kami dibenarkan oleh karena iman dalam Kristus dan bukan oleh karena melakukan hukum Taurat. Sebab oleh karena melakukan hukum Taurat tidak seorang pun yang dibenarkan." },
@@ -777,7 +364,9 @@
       verseReference: document.getElementById('verseReference'),
       startButton: document.getElementById('startButton'),
       shareButton: document.getElementById('shareButton'),
+      resetButton: document.getElementById('resetButton'),
       tapHint: document.getElementById('tapHint'),
+      actionButtons: document.getElementById('actionButtons'),
     };
 
     let spinningInterval = null;
@@ -789,74 +378,110 @@
 
     function startSpinning() {
       const name = el.nameInput.value.trim() || "Sahabat";
-
-      if (!name) {
-        alert("Silakan masukkan namamu terlebih dahulu 🙏");
-        return;
-      }
-
-      el.greetingText.textContent = `${name}, inilah firman Tuhan untukmu:`;
-
-      el.landing.style.display = 'none';
-      el.result.classList.add('show');
-
-      el.tapHint.style.display = 'block';
-      el.shareButton.classList.remove('visible');
-
+      
+      el.greetingText.textContent = `${name}, ini adalah firman Tuhan untukmu`;
+      
+      el.landing.classList.add('hidden');
+      el.result.classList.remove('hidden');
+      
+      el.tapHint.classList.remove('hidden');
+      el.actionButtons.classList.add('hidden');
+      
       isSpinning = true;
       spinningInterval = setInterval(() => {
         const verse = getRandomVerse();
-        el.verseText.textContent = `“${verse.text}”`;
+        el.verseText.textContent = verse.text;
         el.verseReference.textContent = verse.ref;
       }, 80);
     }
 
     function stopSpinning() {
       if (!isSpinning) return;
-
+      
       clearInterval(spinningInterval);
       isSpinning = false;
-
-      el.tapHint.style.display = 'none';
-
-      el.shareButton.classList.add('visible');
-
+      
+      el.tapHint.classList.add('hidden');
+      el.actionButtons.classList.remove('hidden');
+      
       const finalVerse = getRandomVerse();
-      el.verseText.textContent = `“${finalVerse.text}”`;
+      el.verseText.textContent = finalVerse.text;
       el.verseReference.textContent = finalVerse.ref;
     }
 
-    el.startButton.addEventListener('click', (e) => {
+    function reset() {
+      el.result.classList.add('hidden');
+      el.landing.classList.remove('hidden');
+      isSpinning = false;
+      clearInterval(spinningInterval);
+    }
+
+    async function shareVerse(e) {
       e.stopPropagation();
-      startSpinning();
-    });
-
-    el.result.addEventListener('click', stopSpinning);
-    el.result.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      stopSpinning();
-    });
-
-    el.shareButton.addEventListener('click', async (e) => {
-      e.stopPropagation();
-
+      
       const name = el.nameInput.value.trim() || "Sahabat";
       const text = el.verseText.textContent;
       const ref = el.verseReference.textContent;
-
-      const message = `${name},\n\nIni firman Tuhan untukmu hari ini:\n\n${text}\n\n— ${ref}\n\n✨ Dari GBT Pelangi Kasih ✨\n\n${window.location.href}`;
-
+      const message = `${name},\n\nIni firman Tuhan untukmu:\n\n"${text}"\n\n— ${ref}\n\n✨ GBT Pelangi Kasih ✨`;
+      
       if (navigator.share) {
         try {
           await navigator.share({
-            title: "Ayat Harian - GBT Pelangi Kasih",
+            title: "Firman Tuhan",
             text: message,
           });
-        } catch (err) {}
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            console.error('Share error:', err);
+          }
+        }
       } else {
-        await navigator.clipboard.writeText(message);
-        alert("Ayat telah disalin ke clipboard. Bagikan kepada yang terkasih ya 💜");
+        try {
+          await navigator.clipboard.writeText(message);
+          
+          // Show custom notification
+          const notification = document.createElement('div');
+          notification.className = 'fixed top-8 left-1/2 -translate-x-1/2 glass-white px-6 py-4 rounded-2xl shadow-2xl z-50 fade-in';
+          notification.innerHTML = 'Ayat telah disalin ke clipboard';
+          document.body.appendChild(notification);
+          
+          setTimeout(() => {
+            notification.style.opacity = '0';
+            setTimeout(() => notification.remove(), 300);
+          }, 2000);
+        } catch (err) {
+          console.error('Clipboard error:', err);
+        }
       }
+    }
+
+    // Event Listeners
+    el.startButton.addEventListener('click', startSpinning);
+    
+    el.result.addEventListener('click', (e) => {
+      if (!e.target.closest('#shareButton') && !e.target.closest('#resetButton')) {
+        stopSpinning();
+      }
+    });
+    
+    el.shareButton.addEventListener('click', shareVerse);
+    el.resetButton.addEventListener('click', reset);
+    
+    el.nameInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        startSpinning();
+      }
+    });
+
+    // Handle window resize for particles
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        document.getElementById('particles').innerHTML = '';
+        createParticles();
+      }, 500);
     });
   </script>
 </body>
